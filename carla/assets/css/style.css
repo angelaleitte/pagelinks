@@ -167,7 +167,7 @@ a {
 .hero__photo {
   position: absolute;
   top: 0;
-  right: -20%;
+  right: -8%;
   width: auto;
   max-width: none;
   height: 100%;
@@ -382,7 +382,7 @@ a {
    e o texto ocupa a área clara da esquerda */
 .about__photo {
   position: absolute;
-  right: -40%;
+  right: -25%;
   top: 0;
   width: auto;
   max-width: none;
@@ -399,18 +399,16 @@ a {
 .about__body {
   position: relative;
   z-index: 1;
-  width: 52%;
+  width: 40%;
   margin-inline: var(--space-inset);
-  padding: 5rem var(--space-md) var(--space-xl);
-  /* Desce 15% da própria altura do bloco */
-  transform: translateY(15%);
+  padding: 5.5rem 0 var(--space-xl) var(--space-md);
 }
 
 /* Logo fora do .about__body para o blend "multiply" enxergar a foto
    (a logo é um JPG com fundo branco) */
 .about__logo {
   position: absolute;
-  top: 4.5rem;
+  top: 2rem;
   left: calc(var(--space-inset) + var(--space-md));
   z-index: 1;
   width: 3.5rem;
@@ -419,9 +417,9 @@ a {
 }
 
 .about__text {
-  margin-top: var(--space-sm);
+  margin-top: var(--space-xs);
   font-size: var(--text-sm);
-  line-height: 1.5;
+  line-height: 1.4;
   color: var(--color-text);
 }
 
