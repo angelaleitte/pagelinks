@@ -180,7 +180,7 @@ strong {
   mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 }
 
-/* Mobile: identidade sobe sobre a base dissolvida da foto. Desktop/tablet: sobre a área escura da foto */
+/* Identidade centralizada em todos os breakpoints: sobe sobre a base dissolvida da foto */
 .hero__identity {
   position: relative;
   z-index: 1;
@@ -188,39 +188,28 @@ strong {
   padding: var(--space-lg) var(--space-md) 0;
 }
 
+/* O h1 só envolve a logomarca (texto acessível vem do alt) */
+.hero__brand {
+  line-height: 0;
+}
+
 .hero__logo {
-  width: 3.5rem;
-  height: auto;
-  margin: 0 auto var(--space-sm);
-}
-
-.hero__name {
-  font-family: var(--font-serif);
-  font-size: var(--text-hero);
-  font-weight: 500;
-  line-height: 1;
-}
-
-.hero__name em {
   display: block;
-  font-style: italic;
-}
-
-.hero__role {
-  margin-top: var(--space-xs);
-  font-size: var(--text-sm);
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  color: var(--color-border);
+  width: min(100%, 15rem);
+  height: auto;
+  margin-inline: auto;
+  translate: 0 25%; /* desce 25% da própria altura (10% + 15%), sem alterar o layout */
 }
 
 .hero__tagline {
   max-width: 20rem;
-  margin: var(--space-md) auto var(--space-xl);
+  /* Espaço extra no topo para a logomarca descer sem encostar na frase (translate não muda o fluxo) */
+  margin: calc(var(--space-md) + var(--space-xl)) auto var(--space-xl);
   padding-inline: var(--space-md);
   font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--color-border);
+  translate: 0 25%; /* desce 25% da própria altura, igual à logomarca */
 }
 
 .hero__tagline strong {
@@ -228,30 +217,8 @@ strong {
 }
 
 @media (min-width: 768px) {
-  .hero { --hero-photo-height: 38rem; }
-  .hero__photo { height: var(--hero-photo-height); object-position: 26% 50%; }
-  .hero__identity {
-    position: absolute;
-    margin-top: 0;
-    top: calc(var(--hero-photo-height) / 2);
-    left: 10%;
-    width: 50%;
-    transform: translateY(-50%);
-    padding: 0;
-    text-align: left;
-    color: var(--color-text-on-dark);
-  }
-  .hero__logo { width: 4.5rem; margin: 0 0 var(--space-md); }
-  .hero__role { font-size: var(--text-base); color: var(--color-border); }
-  .hero__tagline {
-    max-width: 12rem;
-    margin: var(--space-lg) 0 0;
-    padding-inline: 0;
-    font-size: var(--text-base);
-    text-align: left;
-    color: var(--color-border);
-  }
-  .hero__tagline strong { color: var(--color-text-on-dark); }
+  .hero__logo { width: min(100%, 18rem); }
+  .hero__tagline { max-width: 26rem; font-size: var(--text-base); }
 }
 
 /* ---------- Links (cards com foto ao fundo) ---------- */
@@ -413,22 +380,25 @@ strong {
 }
 
 /* ---------- Serviços (dentro da hero: ícones em linha com divisórias verticais) ---------- */
-/* Mobile: 2 colunas, o quinto item ocupa a linha inteira. Os rótulos nunca quebram de linha. */
+/* Os 5 serviços ficam sempre na mesma linha (mobile e desktop), em colunas de mesma largura.
+   Cada rótulo quebra em 2 linhas dentro da sua coluna. */
 .services {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  row-gap: var(--space-sm);
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
   margin-top: -6px;
   margin-bottom: 20px;
   translate: 0 5%; /* desce 5% da própria altura, sem alterar o layout */
-  padding: var(--space-xs) var(--space-md) var(--space-lg);
+  padding: var(--space-xs) var(--space-xs) var(--space-lg);
 }
 
 /* Divisória vertical que afina e some nas pontas */
 .services li {
   position: relative;
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .services li::before {
@@ -439,12 +409,8 @@ strong {
   background: linear-gradient(to bottom, transparent 0%, var(--color-highlight-on-dark) 50%, transparent 100%);
 }
 
-.services li:nth-child(odd)::before {
+.services li:first-child::before {
   display: none;
-}
-
-.services li:nth-child(5) {
-  grid-column: 1 / -1;
 }
 
 .services__item {
@@ -453,7 +419,7 @@ strong {
   align-items: center;
   gap: var(--space-xs);
   height: 100%;
-  padding-block: var(--space-xs);
+  padding: var(--space-xs) 0.125rem; /* respiro entre o texto e a divisória */
   color: var(--color-highlight-on-dark);
   text-align: center;
   opacity: 0.8; /* transparência leve no conteúdo (ícone e texto) */
@@ -471,44 +437,13 @@ strong {
   stroke-linejoin: round;
 }
 
+/* Fonte proporcional à largura da coluna (cqw), para a palavra mais longa caber em 1/5 da largura.
+   O teto é a escala anterior, 10% menor que --text-xs. */
 .services__label {
-  font-size: clamp(0.45rem, 2.52cqw, calc(var(--text-xs) * 0.9)); /* 10% menor que a escala anterior */
+  font-size: clamp(0.4rem, 2.3cqw, calc(var(--text-xs) * 0.9));
   line-height: 1.3;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-}
-
-@media (min-width: 768px) {
-  /* Tablet e acima: 5 serviços lado a lado, sobre a parte escura da foto.
-     Colunas de mesma largura; cada rótulo quebra em 2 linhas dentro da sua coluna. */
-  .services {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: center;
-    padding-inline: var(--space-md);
-  }
-
-  .services li {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-
-  .services li:nth-child(n + 2)::before {
-    display: block;
-  }
-
-  .services li:first-child::before {
-    display: none;
-  }
-
-  .services__item {
-    padding-inline: 0.25rem; /* respiro entre o texto e a divisória */
-  }
-
-  .services__label {
-    font-size: calc(var(--text-xs) * 0.9); /* 10% menor que a escala anterior */
-    letter-spacing: 0.02em;
-  }
 }
 
 /* ---------- Texto de introdução ---------- */
