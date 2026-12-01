@@ -195,7 +195,7 @@ strong {
 
 .hero__logo {
   display: block;
-  width: min(100%, 15rem);
+  width: min(100%, 17.25rem); /* 15rem + 15% */
   height: auto;
   margin-inline: auto;
   translate: 0 25%; /* desce 25% da própria altura (10% + 15%), sem alterar o layout */
@@ -217,7 +217,7 @@ strong {
 }
 
 @media (min-width: 768px) {
-  .hero__logo { width: min(100%, 18rem); }
+  .hero__logo { width: min(100%, 20.7rem); } /* 18rem + 15% */
   .hero__tagline { max-width: 26rem; font-size: var(--text-base); }
 }
 
